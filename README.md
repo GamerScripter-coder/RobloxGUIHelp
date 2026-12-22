@@ -1,27 +1,34 @@
-# 🚀 RobloxGUIHelp & HelpStudio
+# 🚀 RobloxGUIHelp & HelpStudio & BestUI+
 
 Un toolkit avanzato per sviluppatori e scripter di Roblox, progettato per generare GUI di grande impatto visivo, animazioni fluide ed effetti particellari avanzati sia tramite **Plugin per Roblox Studio** sia tramite **Script per Executor**.
 
 ---
 
-## 📥 Download del Plugin per Roblox Studio
-Puoi scaricare l'ultima versione del plugin ufficiale direttamente dal link sottostante:
-👉 **[Scarica RobloxGUIHelp Plugin da MEGA](https://mega.nz/file/xf4RzC5C#FH886XQvMw2LGmuFme-EEjFRn0KJ91nbPf6fX2Ozl14)**
+## 📥 Download dei Plugin per Roblox Studio
+
+Puoi scaricare le ultime versioni dei plugin ufficiali direttamente dai link sottostanti:
+
+1. 👉 **[Scarica RobloxGUIHelp Plugin da MEGA](https://mega.nz)** *(Generatore di GUI ed Effetti)*
+2. 👉 **[Scarica BestUI+ Plugin da MEGA](https://mega.nz)** *(Libreria Icone, Texture, Animazioni Testo & Setup Cmdr)*
 
 ---
 
-## 📂 Contenuto del Repository
+## 📂 Contenuto del Repository & Suite
 
-Questo repository contiene due script principali:
+Questo progetto include tre strumenti principali per potenziare il tuo workflow su Roblox:
 
 1. **`HelpStudio.lua`** (Modulo per Executor / Scripting)
    - Un modulo completo e leggero che gestisce una vasta gamma di effetti visivi, oscillazioni, particelle a scoppio, comete cadenti e animazioni di testo dinamiche.
    - Progettato per essere eseguito tramite executor o caricato dinamicamente via `loadstring`.
-
-2. **Plugin per Roblox Studio** (Scaricabile dal link MEGA)
+2. **Plugin RobloxGUIHelp** (Scaricabile dal primo link MEGA)
    - Un plugin integrato per Roblox Studio dotato di interfaccia grafica split-screen.
    - Include un **Code Viewer live a righe multiple** (senza limiti di altezza) che scarica e sincronizza automaticamente gli aggiornamenti del modulo direttamente da GitHub.
    - Permette di selezionare qualsiasi `ScreenGui` o `Frame` e generare istantaneamente i bottoni personalizzati con un solo click.
+3. **Plugin BestUI+** (Scaricabile dal secondo link MEGA)
+   - Un hub completo ricco di **icone gratuite pronte all'uso** da inserire subito nelle tue interfacce senza perdere tempo a cercare ID.
+   - Include una collezione di **Texture di alta qualità per UI** per dare profondità e stile professionale a frame e pulsanti.
+   - Offre **animazioni preimpostate per i testi** facilmente applicabili ai tuoi elementi `TextLabel` e `TextButton`.
+   - Integra uno strumento extra per **installare e configurare Cmdr** (la console di comandi admin per sviluppatori) nei tuoi giochi con estrema facilità.
 
 ---
 
@@ -41,22 +48,81 @@ Il modulo mette a disposizione una serie di funzioni pronte all'uso:
 
 ---
 
-## 🛠️ Tutorial: Come Installare e Usare il Plugin in Roblox Studio
+## 💻 Esempi di Codice Lua (`HelpStudio.lua`)
 
-### 📍 Dove si deve mettere il plugin?
-I file dei plugin in Roblox Studio (`.rbxmx` o `.lua`) devono essere inseriti nella cartella locale dei plugin di Roblox sul tuo computer, oppure installati tramite il pannello di gestione. 
+> **Nota:** Sostituisci l'URL raw di GitHub e gli ID delle immagini (`rbxassetid://...`) con i tuoi valori reali; se nel tuo `HelpStudio.lua` alcune funzioni accettano parametri aggiuntivi o in ordine diverso, adattali alla firma definita nel modulo.
+
+### 1. Caricare il modulo via `loadstring` (Executor) o `require` (Studio)
+
+```lua
+-- Via Executor (sostituisci con il link raw di HelpStudio.lua su GitHub)
+local HelpStudio = loadstring(game:HttpGet("https://githubusercontent.com"))()
+
+-- Oppure in Roblox Studio, se il modulo è in ReplicatedStorage:
+-- local HelpStudio = require(game:GetService("ReplicatedStorage"):WaitForChild("HelpStudio"))
+```
+
+### 2. Creare un pulsante completo con template (`CoolImgBtn`)
+
+```lua
+local Players = game:GetService("Players")
+local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "HelpStudioDemo"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+local imgId = "rbxassetid://000000000"  -- Immagine principale del bottone
+local iconId = "rbxassetid://000000000" -- Icona usata per le particelle
+local nicon = 8                         -- Numero di particelle al click
+local txt = "GIOCA"                     -- Testo del pulsante
+
+local btn = HelpStudio.CoolImgBtn(screenGui, imgId, iconId, nicon, txt)
+```
+
+### 3. Applicare effetti singoli a bottoni, testi e schermata
+
+```lua
+-- Interazioni al passaggio del mouse e al click su un GuiButton esistente
+HelpStudio.CreateBigEffect(btn)
+HelpStudio.CreateUpEffect(btn)
+HelpStudio.CreateShake(btn)
+HelpStudio.CreateClickMini(btn)
+HelpStudio.CreateClickEffect(btn, iconId, nicon)
+
+-- Animazioni continue (sfondo rotante e oscillazione in loop)
+HelpStudio.CreateBurst(btn, imgId)
+HelpStudio.CreateShakeLoop(btn)
+
+-- Testo con effetto onda luminosa e gradiente (richiede RichText attivo)
+local label = btn:FindFirstChildWhichIsA("TextLabel")
+if label then
+    label.RichText = true
+    HelpStudio.CreateTextSmooth(label)
+end
+
+-- Pioggia di comete o icone dall'alto dello schermo
+HelpStudio.CreateImageFall(screenGui, iconId)
+```
+
+---
+
+## 🛠️ Tutorial: Come Installare e Usare i Plugin in Roblox Studio
+
+### 📍 Dove si devono mettere i plugin?
+
+I file dei plugin in Roblox Studio (`.rbxmx` o `.lua`) devono essere inseriti nella cartella locale dei plugin di Roblox sul tuo computer.
 
 **Metodo Consigliato (Cartella Plugins Locale):**
-1. Scarica il file del plugin dal link MEGA.
+
+1. Scarica i file dei plugin dai link MEGA sopra indicati.
 2. Apri Roblox Studio.
 3. Vai nella scheda **Plugins** in alto e clicca su **Plugins Folder** (Cartella dei Plugin). Questo aprirà la cartella ufficiale sul tuo PC (solitamente situata in `AppData\Local\Roblox\Plugins`).
-4. Sposta o incolla il file del plugin scaricato all'interno di quella cartella.
-5. Riavvia Roblox Studio: il plugin comparirà automaticamente nella barra degli strumenti!
+4. Sposta o incolla entrambi i file dei plugin scaricati all'interno di quella cartella.
+5. Riavvia Roblox Studio: i plugin compariranno automaticamente nella barra degli strumenti.
 
-### 🎮 Come si usa il plugin:
-1. Apri il tuo progetto in **Roblox Studio**.
-2. Clicca sul pulsante del plugin **"HelpStudio"** nella barra degli strumenti (Toolbar).
-3. Si aprirà la finestra principale divisa in due colonne: a sinistra trovi i controlli e i pulsanti di creazione, a destra il **Code Viewer Live** sincronizzato con GitHub.
-4. Seleziona una `ScreenGui` o un `Frame` nella finestra di Esplorazione (`Explorer`) del tuo gioco.
-5. Inserisci gli ID delle immagini desiderate (`imgId` e `iconId`), il numero di particelle (`nicon`) e il testo del bottone (`txt`).
-6. Clicca sui pulsanti di generazione (es. *Crea CoolImgBtn*) per creare istantaneamente la GUI stilizzata con tutti gli effetti applicati!
+### 🎮 Come si usano:
+
+* **Per RobloxGUIHelp:** Clicca su **"HelpStudio"** nella barra degli strumenti, seleziona una `ScreenGui` o un `Frame` nell'`Explorer`, inserisci gli ID desiderati (`imgId`, `iconId`, `nicon`, `txt`) e clicca su un pulsante di generazione (es. *Crea CoolImgBtn*).
+* **Per BestUI+:** Apri **BestUI+** dalla barra degli strumenti per sfogliare e applicare con un click icone gratuite, texture UI e animazioni di testo sugli elementi selezionati, oppure usa l'opzione dedicata per generare istantaneamente la struttura di **Cmdr** nel tuo progetto.
