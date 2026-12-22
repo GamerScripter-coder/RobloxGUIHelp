@@ -124,5 +124,5 @@ I file dei plugin in Roblox Studio (`.rbxmx` o `.lua`) devono essere inseriti ne
 
 ### 🎮 Come si usano:
 
-* **Per RobloxGUIHelp:** Clicca su **"HelpStudio"** nella barra degli strumenti, seleziona una `ScreenGui` o un `Frame` nell'`Explorer`, inserisci gli ID desiderati (`imgId`, `iconId`, `nicon`, `txt`) e clicca su un pulsante di generazione (es. *Crea CoolImgBtn*).
+* **Per Roblox Studio:** Clicca su **"HelpStudio"** nella barra degli strumenti, seleziona una `ScreenGui` o un `Frame` nell'`Explorer`, inserisci gli ID desiderati (`imgId`, `iconId`, `nicon`, `txt`) e clicca su un pulsante di generazione (es. *Crea CoolImgBtn*).
 * **Per BestUI+:** Apri **BestUI+** dalla barra degli strumenti per sfogliare e applicare con un click icone gratuite, texture UI e animazioni di testo sugli elementi selezionati, oppure usa l'opzione dedicata per generare istantaneamente la struttura di **Cmdr** nel tuo progetto.
