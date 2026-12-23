@@ -9,7 +9,7 @@ Un toolkit avanzato per sviluppatori e scripter di Roblox, progettato per genera
 Puoi scaricare le ultime versioni dei plugin ufficiali direttamente dai link sottostanti:
 
 1. 👉 **[Scarica RobloxGUIHelp Plugin da MEGA](https://mega.nz/file/xf4RzC5C#FH886XQvMw2LGmuFme-EEjFRn0KJ91nbPf6fX2Ozl14)** *(Generatore di GUI ed Effetti)*
-2. 👉 **[Scarica BestUI+ Plugin da MEGA](https://mega.nz/file/UShz1YzY#X6m4CdyJHb138355pYhJiOgBoU_nCrjhOgkNxBy7W9g)** *(Libreria Icone, Texture, Animazioni Testo & Setup Cmdr)*
+2. 👉 **[Scarica BestUI+ Plugin da MEGA](https://mega.nz/file/1TQE1bZB#egmjMhR_8EpKqpyObtgOLQj4QSW5IaPOlo0brzcANjc)** *(Libreria Icone, Texture, Animazioni Testo & Setup Cmdr)*
 
 ---
 
